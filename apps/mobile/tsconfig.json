@@ -1,0 +1,13 @@
+{
+  "extends": "expo/tsconfig.base",
+  "compilerOptions": {
+    "strict": true,
+    "paths": {
+      "@/*": ["./*"],
+      "@commerce/types": ["../../packages/types/src"],
+      "@commerce/utils": ["../../packages/utils/src"],
+      "@commerce/api-client": ["../../packages/api-client/src"]
+    }
+  },
+  "include": ["**/*.ts", "**/*.tsx", ".expo/types/**/*.ts", "expo-env.d.ts"]
+}

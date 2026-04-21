@@ -1,0 +1,178 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-page: #f7f5f2;
+    --bg-surface: #ffffff;
+    --bg-surface-alt: #f3efe8;
+    --text-primary: #1a1a1a;
+    --text-soft: #4a4a4a;
+    --text-muted: #8a8a8a;
+    --border-hair: rgba(26, 26, 26, 0.12);
+  }
+  html.dark {
+    --bg-page: #0f0f0f;
+    --bg-surface: #1a1a1a;
+    --bg-surface-alt: #141414;
+    --text-primary: #f3efe8;
+    --text-soft: #c8c5c0;
+    --text-muted: #8a8a8a;
+    --border-hair: rgba(243, 239, 232, 0.14);
+  }
+
+  html, body, #root { height: 100%; }
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    background: var(--bg-page);
+    color: var(--text-primary);
+    transition: background-color 0.45s ease, color 0.45s ease;
+  }
+  h1, h2, h3 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-optical-sizing: auto;
+    letter-spacing: -0.02em;
+  }
+  ::selection { background: #e76a3a; color: white; }
+}
+
+@layer components {
+  .container-page { @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8; }
+  .editorial-label {
+    @apply font-mono text-[11px] uppercase tracking-[0.2em] text-ink-muted dark:text-surface-alt/60;
+  }
+  .headline-display {
+    font-family: 'Fraunces', serif;
+    font-variation-settings: 'opsz' 144, 'SOFT' 30;
+    letter-spacing: -0.035em;
+    line-height: 0.92;
+  }
+}
+
+/* Dark-mode overrides for the most visible surfaces (light bg cards, hero bg, cart/drawer, page sections) */
+html.dark .bg-surface-alt { background-color: #141414 !important; }
+html.dark .bg-surface { background-color: #1a1a1a !important; }
+html.dark .bg-white { background-color: #1a1a1a !important; }
+html.dark .text-ink { color: #f3efe8 !important; }
+html.dark .text-ink-soft { color: #c8c5c0 !important; }
+html.dark .rule-hair { border-color: rgba(243, 239, 232, 0.12) !important; }
+html.dark .bg-\[\#f3efe8\] { background-color: #0f0f0f !important; }
+html.dark .bg-\[\#f7f5f2\] { background-color: #141414 !important; }
+html.dark .bg-\[\#eae6df\] { background-color: #1f1f1f !important; }
+html.dark .border-surface-border { border-color: rgba(243, 239, 232, 0.1) !important; }
+
+/* Sticky header and other bg-surface/90 surfaces */
+html.dark header.sticky,
+html.dark .bg-surface\/90 { background-color: rgba(26, 26, 26, 0.9) !important; }
+
+/* Button borders that were dark on light - invert */
+html.dark .border-ink\/10 { border-color: rgba(243, 239, 232, 0.1) !important; }
+html.dark .border-ink\/15 { border-color: rgba(243, 239, 232, 0.15) !important; }
+html.dark .border-ink\/20 { border-color: rgba(243, 239, 232, 0.2) !important; }
+
+/* Footer is intentionally dark — keep as-is via .bg-ink */
+html.dark .bg-ink { background-color: #1a1a1a !important; }
+
+@layer utilities {
+  /* Hair-thin editorial rule */
+  .rule-hair { border-color: rgba(26, 26, 26, 0.12); }
+
+  /* SVG-noise grain overlay */
+  .grain::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.08;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  }
+
+  /* Lighter grain for images */
+  .grain-image::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.05;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  }
+
+  .text-balance { text-wrap: balance; }
+
+  /* Duotone filter for product card hover */
+  .duotone-hover { transition: filter 0.6s ease; }
+  .duotone-hover:hover {
+    filter: grayscale(0.55) sepia(0.35) hue-rotate(-12deg) saturate(1.1) contrast(1.05);
+  }
+
+  /* Shake animation for invalid inputs */
+  .shake {
+    animation: shake 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+  }
+
+  /* Focus ring — keyboard only via :focus-visible */
+  :focus-visible {
+    outline: 2px solid #e76a3a;
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  /* Skip-to-content link — visible only on keyboard focus */
+  .skip-link {
+    position: fixed;
+    top: 8px;
+    left: 8px;
+    z-index: 100;
+    background: #1a1a1a;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    transform: translateY(-150%);
+    transition: transform 0.25s;
+  }
+  .skip-link:focus { transform: translateY(0); }
+}
+
+@keyframes ripple-expand {
+  to { transform: scale(1); opacity: 0; }
+}
+
+@keyframes shake {
+  10%, 90% { transform: translateX(-1px); }
+  20%, 80% { transform: translateX(2px); }
+  30%, 50%, 70% { transform: translateX(-4px); }
+  40%, 60% { transform: translateX(4px); }
+}
+
+/* ─── Lenis smooth scroll (required by the Lenis library) ─── */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

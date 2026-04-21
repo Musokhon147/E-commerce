@@ -1,0 +1,14 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "types": ["vite/client"],
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./src/*"],
+      "@commerce/types": ["../../packages/types/src"],
+      "@commerce/utils": ["../../packages/utils/src"],
+      "@commerce/api-client": ["../../packages/api-client/src"]
+    }
+  },
+  "include": ["src"]
+}

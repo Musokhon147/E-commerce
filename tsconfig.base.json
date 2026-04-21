@@ -1,0 +1,27 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "jsx": "react-jsx",
+    "allowSyntheticDefaultImports": true,
+    "noUncheckedIndexedAccess": true,
+    "baseUrl": ".",
+    "paths": {
+      "@commerce/types": ["packages/types/src"],
+      "@commerce/types/*": ["packages/types/src/*"],
+      "@commerce/utils": ["packages/utils/src"],
+      "@commerce/utils/*": ["packages/utils/src/*"],
+      "@commerce/api-client": ["packages/api-client/src"],
+      "@commerce/api-client/*": ["packages/api-client/src/*"],
+      "@commerce/config/*": ["packages/config/*"]
+    }
+  }
+}

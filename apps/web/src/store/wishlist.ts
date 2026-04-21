@@ -1,0 +1,30 @@
+import { create } from 'zustand';
+import { persist } from 'zustand/middleware';
+
+interface WishlistState {
+  items: string[]; // product IDs
+  toggle: (id: string) => void;
+  add: (id: string) => void;
+  remove: (id: string) => void;
+  has: (id: string) => boolean;
+  clear: () => void;
+  count: () => number;
+}
+
+export const useWishlist = create<WishlistState>()(
+  persist(
+    (set, get) => ({
+      items: [],
+      toggle: (id) =>
+        set((s) => ({
+          items: s.items.includes(id) ? s.items.filter((i) => i !== id) : [...s.items, id],
+        })),
+      add: (id) => set((s) => (s.items.includes(id) ? s : { items: [...s.items, id] })),
+      remove: (id) => set((s) => ({ items: s.items.filter((i) => i !== id) })),
+      has: (id) => get().items.includes(id),
+      clear: () => set({ items: [] }),
+      count: () => get().items.length,
+    }),
+    { name: 'commerce-wishlist' },
+  ),
+);

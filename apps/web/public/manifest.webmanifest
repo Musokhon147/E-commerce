@@ -1,0 +1,19 @@
+{
+  "name": "Commerce — Quiet pieces for loud living",
+  "short_name": "Commerce",
+  "description": "Considered essentials made from natural fibers.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f7f5f2",
+  "theme_color": "#e76a3a",
+  "orientation": "portrait",
+  "categories": ["shopping", "lifestyle"],
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
